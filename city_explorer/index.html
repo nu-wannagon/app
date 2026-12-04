@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City_Explorer ครอบครัว</title>
+<style>body{margin:0;font-family:Kanit,system-ui,sans-serif;background:#fff8ec;color:#2b2b2b;display:grid;place-items:center;min-height:90vh}.ld{text-align:center;font-size:18px}.sp{width:42px;height:42px;margin:0 auto 12px;border:5px solid #f6d9b0;border-top-color:#f08a1c;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}</style>
+</head>
+<body>
+<div class="ld"><div class="sp"></div><div id="ld">กำลังโหลด City_Explorer ครอบครัว...</div></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzPW3rfaTIF0wvagEK6cB1CsTO60GqMhpg0TvnZjqIm1enxtCpAlXrhiNlxHnLGV4it/exec';
+var q = location.search ? '&' + location.search.slice(1) : '';
+fetch(API + '?api=page' + q).then(function (r) { return r.text(); }).then(function (h) {
+  if (h.indexOf('"remote":true') < 0) throw new Error('bad');
+  document.open(); document.write(h); document.close();
+}).catch(function () {
+  document.getElementById('ld').innerHTML = 'โหลดไม่สำเร็จ กรุณาตรวจสัญญาณอินเทอร์เน็ตแล้วกดรีเฟรช<br><a href="' + API + '">เปิดหน้าสำรอง</a>';
+});
+</script>
+</body>
+</html>
